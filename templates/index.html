@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Laptop Recommendation</title>
+   <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1825 0%, #2d2438 50%, #1f1a2e 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: #ffffff;
+            margin-left: 20%;
+             margin-right: 20%;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(30, 25, 45, 0.7);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(168, 85, 247, 0.2);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        h1 {
+            text-align: center;
+            background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 40px;
+            font-size: 2.5em;
+            text-shadow: 0 0 30px rgba(168, 85, 247, 0.5);
+            filter: drop-shadow(0 0 20px rgba(168, 85, 247, 0.3));
+        }
+        
+        h2 {
+            color: #c084fc;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+        
+        select, input, button { 
+            padding: 12px 16px;
+            margin: 8px 0;
+            width: 100%;
+            border-radius: 10px;
+            border: 2px solid rgba(168, 85, 247, 0.3);
+            background: rgba(30, 25, 45, 0.8);
+            color: #ffffff;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        select:focus, input:focus {
+            outline: none;
+            border-color: #a855f7;
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.5);
+        }
+        
+        button {
+            background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4);
+        }
+        
+        button:hover {
+            background: linear-gradient(135deg, #c084fc 0%, #f472b6 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(168, 85, 247, 0.6);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .card { 
+            background: linear-gradient(135deg, rgba(30, 25, 45, 0.9) 0%, rgba(45, 36, 56, 0.9) 100%);
+            border: 2px solid rgba(168, 85, 247, 0.3);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .card:hover {
+            border-color: #a855f7;
+            transform: translateX(5px);
+            box-shadow: 0 6px 20px rgba(168, 85, 247, 0.4);
+            background: linear-gradient(135deg, rgba(45, 36, 56, 0.9) 0%, rgba(60, 40, 70, 0.9) 100%);
+        }
+        
+        .card b {
+            background: linear-gradient(135deg, #c084fc 0%, #f472b6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 1.2em;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .footer {
+    margin-top: 40px;
+    padding: 20px 0;
+    text-align: center;
+    font-size: 14px;
+    color: #c084fc;
+    border-top: 1px solid rgba(168, 85, 247, 0.3);
+    background: rgba(30, 25, 45, 0.6);
+    border-radius: 0 0 20px 20px;
+    text-shadow: 0 0 10px rgba(168, 85, 247, 0.4);
+}
+
+        .card-info {
+            color: #cccccc;
+            line-height: 1.8;
+        }
+        
+        #results {
+            margin-top: 20px;
+        }
+        
+        .price-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        ::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+    </style>
+        
+</head>
+<body>
+
+<h2>Select Brand</h2>
+<select id="brand"></select>
+
+<h2>Search Laptop</h2>
+<input type="text" id="search" placeholder="Search laptop name">
+
+<h2>Select Laptop</h2>
+<select id="laptop"></select>
+
+<h2>Price Range</h2>
+<input type="number" id="minPrice" placeholder="Min Price">
+<input type="number" id="maxPrice" placeholder="Max Price">
+
+<br><br>
+<button onclick="recommend()">Recommend</button>
+
+<h2>Recommended Laptops</h2>
+<div id="results"></div>
+<footer class="footer">
+    © 2025 Irfu. All Rights Reserved.
+</footer>
+
+<script>
+const API = ""  // Empty because index.html is served by Flask
+
+// Load brands and first set of laptops
+function loadBrands() {
+    fetch(`${API}/brands`)
+    .then(res => res.json())
+    .then(data => {
+        const brandSelect = document.getElementById("brand");
+        brandSelect.innerHTML = "";
+        data.forEach(b => {
+            brandSelect.innerHTML += `<option value="${b}">${b}</option>`;
+        });
+        loadLaptops(); // Load laptops of first brand automatically
+    });
+}
+
+// Load laptops based on selected brand & search
+function loadLaptops() {
+    const brand = document.getElementById("brand").value;
+    const search = document.getElementById("search").value;
+
+    fetch(`${API}/laptops?brand=${brand}&search=${search}`)
+    .then(res => res.json())
+    .then(data => {
+        const laptopSelect = document.getElementById("laptop");
+        laptopSelect.innerHTML = "";
+        data.forEach(l => {
+            laptopSelect.innerHTML += `
+            <option value="${l.name}">
+                ${l.name} | ₹${l.price} | ${l.ram}GB RAM | ${l.storage}GB SSD
+            </option>`;
+        });
+    });
+}
+
+// Recommend laptops
+function recommend() {
+    const name = document.getElementById("laptop").value;
+    const minP = document.getElementById("minPrice").value || 0;
+    const maxP = document.getElementById("maxPrice").value || 1000000;
+
+    fetch(`${API}/recommend?name=${name}&min_price=${minP}&max_price=${maxP}`)
+    .then(res => res.json())
+    .then(data => {
+        const results = document.getElementById("results");
+        results.innerHTML = "";
+        data.forEach(r => {
+            results.innerHTML += `
+            <div class="card">
+                <b>${r.name}</b><br>
+                Brand: ${r.brand}<br>
+                Price: ₹${r.price}<br>
+                RAM: ${r.ram}GB | SSD: ${r.storage}GB
+            </div>`;
+        });
+    });
+}
+
+// Event listeners
+document.getElementById("brand").addEventListener("change", loadLaptops);
+document.getElementById("search").addEventListener("keyup", loadLaptops);
+
+// Initial load
+loadBrands();
+</script>
+
+</body>
+</html>
